@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="hr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lekcija 7: Postmoderno društvo — Društvo u fokusu</title>
+<meta name="description" content="Kraj velikih priča? Postmoderno društvo: Lyotardovo nepovjerenje prema metanaracijama, neoplemena i supkulture umjesto velikih ideologija, Baudrillardova hiperrealnost i doba postistine.">
+<meta name="theme-color" content="#0b1826">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('df-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<style>
+  /* --- kartice s naglaskom --- */
+  .view { position: relative; display: flex; flex-direction: column; }
+  .view::before {
+    content: ""; position: absolute; inset: 0 auto auto 0;
+    width: 100%; height: 3px; border-radius: var(--r-lg) var(--r-lg) 0 0;
+    background: var(--accent, var(--brand-2));
+  }
+  .view__label { font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; color: var(--accent, var(--brand-2)); }
+  .view__quote {
+    font-family: var(--serif); font-size: 1.1rem; font-style: italic; color: var(--ink);
+    padding-left: .9rem; border-left: 2px solid var(--accent, var(--brand-2));
+    margin: .7rem 0 1rem;
+  }
+  .view p { font-size: .92rem; color: var(--muted); }
+  .view__key { margin-top: auto; padding-top: .9rem; border-top: 1px dashed var(--line-2); font-size: .85rem; color: var(--ink-2); }
+  .view__key b { color: var(--accent, var(--brand-2)); }
+
+  /* --- usporedna tablica --- */
+  .ctable-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
+  .ctable { width: 100%; border-collapse: collapse; min-width: 560px; font-size: .92rem; }
+  .ctable th, .ctable td { padding: .85rem 1.1rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+  .ctable tr:last-child th, .ctable tr:last-child td { border-bottom: 0; }
+  .ctable thead th { font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); background: var(--surface-2); }
+  .ctable tbody th { font-weight: 650; color: var(--ink); width: 22%; }
+  .ctable td { color: var(--ink-2); }
+
+  /* --- koraci --- */
+  .cycle { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .cycle__step { position: relative; display: flex; flex-direction: column; }
+  .cycle__n {
+    width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border-radius: 50%;
+    background: var(--gold-soft); color: var(--gold); font-weight: 700; font-size: .85rem;
+    border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent); margin-bottom: .9rem;
+  }
+  .cycle__step h4 { font-size: 1.05rem; margin-bottom: .4rem; }
+  .cycle__step p { font-size: .9rem; color: var(--muted); margin: 0; }
+  .cycle__ex { margin-top: auto !important; padding-top: .8rem; border-top: 1px dashed var(--line-2); font-size: .85rem !important; color: var(--ink-2) !important; }
+
+  /* --- igra razvrstavanja --- */
+  .sort { display: grid; gap: .8rem; }
+  .sort__item { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: center; padding: 1rem 1.2rem; }
+  @media (max-width: 720px) { .sort__item { grid-template-columns: 1fr; } }
+  .sort__text { font-size: .93rem; color: var(--ink-2); margin: 0; }
+  .sort__btns { display: flex; flex-wrap: wrap; gap: .45rem; }
+  .sort__btn {
+    display: inline-flex; align-items: center; gap: .4rem;
+    padding: .5rem .85rem; border-radius: var(--r-md);
+    border: 1px solid var(--line-2); background: var(--surface); color: var(--ink);
+    font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer;
+    transition: border-color .18s, background .18s, color .18s;
+  }
+  .sort__btn:hover:not(:disabled) { border-color: var(--brand-2); }
+  .sort__btn:disabled { cursor: default; }
+  .sort__btn.is-right { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .sort__btn.is-wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+  .sort__why { grid-column: 1 / -1; font-size: .86rem; color: var(--muted); margin: 0; }
+  .sort__why[hidden] { display: none; }
+  .sort__tally { font-size: .85rem; color: var(--muted); margin-top: 1rem; }
+
+  /* --- tamni odjeljak --- */
+  .dark-band { background: #0b1826; color: rgba(255,255,255,.82); border-block: 1px solid #12233a; }
+  .dark-band h2 { color: #fff; }
+  .dark-band .kicker { color: #d9b071; }
+  .dark-band .lede { color: rgba(255,255,255,.7); }
+  .beast {
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: var(--r-lg);
+    padding: clamp(1.5rem, 3.5vw, 2.3rem);
+    max-width: 62rem;
+  }
+  .beast + .beast { margin-top: 1.25rem; }
+  .beast__head { display: flex; align-items: center; gap: .9rem; margin-bottom: .4rem; }
+  .beast__icon {
+    width: 3rem; height: 3rem; flex: none; display: grid; place-items: center; font-size: 1.5rem;
+    border-radius: 50%; border: 1px solid var(--accent); background: rgba(255,255,255,.04);
+  }
+  .beast h3 { color: #fff; font-size: 1.6rem; margin: 0; }
+  .beast__label { font-size: .7rem; letter-spacing: .13em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+  .beast__quote {
+    font-family: var(--serif); font-size: 1.12rem; font-style: italic; color: #fff;
+    padding-left: 1rem; border-left: 2px solid var(--accent); margin: 1.1rem 0 1.3rem;
+  }
+  .beast ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .75rem; }
+  .beast li { position: relative; padding-left: 1.2rem; font-size: .93rem; color: rgba(255,255,255,.78); }
+  .beast li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .beast li b { color: #fff; }
+  .beast__res { margin-top: 1.3rem; padding: .85rem 1rem; border-radius: var(--r-md); background: rgba(255,255,255,.05); font-size: .86rem; color: rgba(255,255,255,.72); }
+  .beast__res b { color: #fff; }
+  .band-note {
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    padding: 1.2rem 1.4rem; border-radius: var(--r-md);
+    border: 1px solid rgba(217,176,113,.35); background: rgba(217,176,113,.08);
+    color: rgba(255,255,255,.8); font-size: .93rem; max-width: 62rem;
+  }
+  .band-note strong { color: #d9b071; }
+
+  /* --- za / protiv --- */
+  .why { border-top: 4px solid var(--accent); }
+  .why__head { display: flex; align-items: center; gap: .7rem; margin-bottom: 1rem; }
+  .why__icon { font-size: 1.5rem; }
+  .why h3 { margin: 0; font-size: 1.2rem; }
+  .why ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+  .why li { position: relative; padding-left: 1.2rem; font-size: .92rem; color: var(--ink-2); }
+  .why li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .why li b { color: var(--ink); }
+
+  .quote {
+    margin: clamp(2rem, 4vw, 3rem) 0 0; padding: clamp(1.5rem, 4vw, 2.4rem);
+    border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+    text-align: center;
+  }
+  .quote blockquote { margin: 0; font-family: var(--serif); font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2.1rem); font-style: italic; color: var(--ink); line-height: 1.3; }
+  .quote figcaption { margin-top: .8rem; font-size: .9rem; color: var(--muted); }
+
+  /* --- pojmovnik --- */
+  .glossary { display: grid; gap: 0; border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface); }
+  .glossary__row {
+    display: grid; grid-template-columns: minmax(150px, 15rem) 1fr; gap: 1rem;
+    padding: 1.05rem clamp(1.1rem, 3vw, 1.6rem); border-bottom: 1px solid var(--line);
+  }
+  .glossary__row:last-child { border-bottom: 0; }
+  @media (max-width: 640px) { .glossary__row { grid-template-columns: 1fr; gap: .25rem; } }
+  .glossary__term { font-weight: 650; color: var(--ink); }
+  .glossary__def { color: var(--muted); font-size: .93rem; }
+
+  /* --- provjera znanja --- */
+  .check { display: grid; gap: 1.25rem; }
+  .check__q { padding: clamp(1.3rem, 3vw, 1.8rem); }
+  .check__q > p:first-child { font-weight: 600; color: var(--ink); margin-bottom: 1rem; }
+  .check__opts { display: grid; gap: .5rem; }
+  .check__opt {
+    display: flex; align-items: flex-start; gap: .7rem; width: 100%; text-align: left;
+    padding: .75rem 1rem; border: 1px solid var(--line); border-radius: var(--r-md);
+    background: var(--surface); color: var(--ink-2);
+    font: inherit; font-size: .92rem; cursor: pointer;
+    transition: border-color .18s, background .18s, color .18s;
+  }
+  .check__opt:hover:not(:disabled) { border-color: var(--brand-2); background: var(--surface-2); }
+  .check__opt:disabled { cursor: default; }
+  .check__opt .k { font-weight: 700; color: var(--faint); flex: none; }
+  .check__opt.is-right { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+  .check__opt.is-right .k { color: var(--ok); }
+  .check__opt.is-wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+  .check__opt.is-wrong .k { color: var(--bad); }
+  .check__why { margin-top: 1rem; font-size: .9rem; }
+  .check__why[hidden] { display: none; }
+  .check__score { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .check__score[hidden] { display: none; }
+
+  .next-up { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem; }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#uvod">Prijeđi na sadržaj</a>
+
+<div class="progress-rail" aria-hidden="true"><div class="progress-rail__bar"></div></div>
+
+<nav class="nav">
+  <div class="wrap nav__inner">
+    <a class="brand" href="index.html">
+      <span class="brand__mark" aria-hidden="true">DF</span>
+      Društvo u fokusu
+    </a>
+    <div class="nav__links">
+      <span class="nav__links nav__links--sections">
+        <a class="nav__link" data-spy href="#moderna">Moderna</a>
+        <a class="nav__link" data-spy href="#lyotard">Lyotard</a>
+        <a class="nav__link" data-spy href="#plemena">Plemena</a>
+        <a class="nav__link" data-spy href="#supkulture">Supkulture</a>
+        <a class="nav__link" data-spy href="#stvarnost">Stvarnost</a>
+        <a class="nav__link" data-spy href="#provjera">Provjera</a>
+      </span>
+      <a class="nav__link" href="maturakviz.html">Matura</a>
+      <button class="icon-btn" type="button" data-theme-toggle aria-label="Promijeni temu">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+  <header class="hero" id="uvod">
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+
+    <div class="wrap">
+      <div class="hero__inner">
+        <p class="kicker">Lekcija 07</p>
+        <h1>Postmoderno društvo</h1>
+        <p class="hero__lede">
+          Tvoji djedovi i bake znali su u što vjeruju: u napredak, u znanost, u svoju
+          naciju, klasu ili partiju. Ti možda pripadaš desetku internetskih zajednica, mijenjaš
+          stil svake godine i nisi siguran/sigurna je li fotografija koju gledaš uopće stvarna.
+          Dobro došao/došla u <em>postmoderno</em> društvo.
+        </p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="hero__meta">
+        <div><dt>Ključni pojmovi</dt><dd>Metanaracija · Neopleme · Hiperrealnost</dd></div>
+        <div><dt>Teoretičari</dt><dd>Lyotard · Maffesoli · Baudrillard</dd></div>
+        <div><dt>Primjena</dt><dd>Supkulture · Postistina</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <!-- 1. MODERNA ---------------------------------------------------------- -->
+  <section class="section" id="moderna">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Polazište</p>
+        <h2>Najprije: što je bila moderna?</h2>
+        <p class="lede">
+          Da bismo razumjeli <em>post</em>moderno, moramo znati što je došlo prije.
+          <strong>Moderna</strong> je razdoblje koje počinje s prosvjetiteljstvom i industrijskom
+          revolucijom (18. i 19. stoljeće): vjera u <strong>razum, znanost i napredak</strong>,
+          nastanak nacionalnih država, tvornica, gradova i društvenih klasa. Upravo je u tom
+          razdoblju nastala i sociologija: Comte, Durkheim, Marx i Weber htjeli su društvo
+          razumjeti znanstveno, kako bi ga mogli i popraviti.
+        </p>
+      </div>
+
+      <div class="ctable-wrap reveal">
+        <table class="ctable">
+          <thead>
+            <tr><th>&nbsp;</th><th>Moderno društvo</th><th>Postmoderno društvo</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Gospodarstvo</th><td>Industrija, tvornica, proizvodnja</td><td>Usluge, informacije, potrošnja</td></tr>
+            <tr><th>Znanje</th><td>Jedna istina koju otkriva znanost</td><td>Mnoštvo perspektiva; znanje kao roba</td></tr>
+            <tr><th>Identitet</th><td>Zadan: klasa, nacija, vjera, spol, zanimanje</td><td>Biran i promjenjiv: stil, potrošnja, zajednice</td></tr>
+            <tr><th>Pripadnost</th><td>Velike organizacije: partije, sindikati, crkve</td><td>Labava, privremena „plemena&rdquo;</td></tr>
+            <tr><th>Vrijeme</th><td>Linearno: napredak prema boljoj budućnosti</td><td>Fragmentirano: sad, brzo, ovdje</td></tr>
+            <tr><th>Mediji</th><td>Mediji prikazuju stvarnost</td><td>Mediji stvaraju vlastitu stvarnost</td></tr>
+            <tr><th>Kultura</th><td>Jasna granica visoke i popularne kulture</td><td>Miješanje, citiranje, ironija, remiks</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout--gold reveal" style="margin-top:clamp(1.5rem, 3vw, 2rem)">
+        <span class="callout__icon" aria-hidden="true">🧭</span>
+        <p>
+          <strong>Pazi na dvije riječi.</strong>
+          <em>Postmodernost</em> je stanje društva, ono što se događa (globalizacija, internet,
+          potrošnja, nestabilni identiteti). <em>Postmodernizam</em> je pravac u filozofiji,
+          umjetnosti i arhitekturi koji to stanje opisuje i u njemu djeluje. Sociologe ponajprije
+          zanima prvo.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LYOTARD ------------------------------------------------------------ -->
+  <section class="section dark-band" id="lyotard">
+    <div class="wrap">
+      <div class="section-head reveal" style="max-width:62ch">
+        <p class="kicker">Temelj</p>
+        <h2>Lyotard: kraj velikih priča</h2>
+        <p class="lede">
+          Godine 1979. francuski filozof <strong>Jean-François Lyotard</strong> napisao je izvještaj
+          za Vijeće sveučilišta kanadske pokrajine Québec o tome kako se mijenja znanje u
+          najrazvijenijim društvima. Kratka knjiga <em>Postmoderno stanje</em> (<em>La Condition
+          postmoderne</em>) postala je jedna od najutjecajnijih knjiga 20. stoljeća.
+        </p>
+      </div>
+
+      <article class="beast reveal" style="--accent:#e0b870">
+        <div class="beast__head">
+          <div class="beast__icon" aria-hidden="true">📜</div>
+          <div>
+            <p class="beast__label">„Postmoderno stanje”, 1979.</p>
+            <h3>Nepovjerenje prema metanaracijama</h3>
+          </div>
+        </div>
+        <p class="beast__quote">Pojednostavljujući do krajnosti, postmodernim nazivam nepovjerenje prema metanaracijama.</p>
+        <ul>
+          <li><b>Metanaracija</b> (velika priča) je sveobuhvatno objašnjenje povijesti i društva koje svemu daje smisao i smjer, a ujedno <em>opravdava</em> (legitimira) znanost, politiku i institucije.</li>
+          <li><b>Priča o emancipaciji:</b> ljudi će se znanjem i razumom osloboditi neznanja i tiranije (prosvjetiteljstvo, Francuska revolucija, liberalizam).</li>
+          <li><b>Priča o oslobođenju radnika:</b> povijest je borba klasa koja vodi besklasnom društvu (marksizam).</li>
+          <li><b>Priča o jedinstvu znanja:</b> sve znanosti zajedno vode prema jednoj potpunoj istini o svijetu (Hegel, njemačko sveučilište).</li>
+          <li><b>Priča o napretku:</b> znanost i tehnika donose sve više blagostanja svima.</li>
+        </ul>
+        <p class="beast__res"><b>Lyotardova teza:</b> u postmodernom društvu u te velike priče više ne vjerujemo. Ne zato što ih je netko opovrgnuo, nego zato što su izgubile uvjerljivost. Umjesto jedne velike priče imamo mnoštvo <b>malih priča</b> (<em>petits récits</em>): lokalnih, privremenih, vezanih uz pojedinu skupinu.</p>
+      </article>
+
+      <p class="band-note reveal">
+        <strong>Zašto su velike priče izgubile vjerodostojnost?</strong> 20. stoljeće donijelo je
+        Auschwitz i atomsku bombu u ime „napretka&rdquo;, Gulag u ime oslobođenja radnika, ekološke
+        katastrofe u ime blagostanja. Lyotard je kasnije pisao da je Auschwitz mjesto gdje je
+        pobijena moderna vjera da je sve stvarno ujedno i razumno. Nakon toga je teško povjerovati
+        da povijest sama od sebe ide prema boljem.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2b. ZNANJE KAO ROBA --------------------------------------------------- -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Lyotard o znanju</p>
+        <h2>Ne pitaj je li istinito, pitaj radi li</h2>
+        <p class="lede">
+          Lyotard ne govori samo o politici. Zanima ga što se događa sa <strong>znanjem</strong>
+          kad nestanu priče koje su ga opravdavale. Njegovo predviđanje iz 1979. danas zvuči
+          gotovo kao opis interneta.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        <article class="card view reveal" style="--accent:#1c5aa3">
+          <p class="view__label">Znanje kao roba</p>
+          <p class="view__quote">„Znanje se proizvodi da bi se prodalo.”</p>
+          <p>Kompjutorizacija društva pretvara znanje u <strong>informaciju</strong> koja se može
+          pohraniti, kupiti i prodati. Tko ima podatke, ima moć.</p>
+          <p class="view__key">Danas: <b>podaci</b> kao „nova nafta&rdquo;, plaćeni sadržaj, tečajevi.</p>
+        </article>
+        <article class="card view reveal" style="--accent:#15734f">
+          <p class="view__label">Performativnost</p>
+          <p class="view__quote">„Je li učinkovito?”</p>
+          <p>Kriterij znanja više nije <em>je li istinito</em> ili <em>je li pravedno</em>, nego
+          <strong>funkcionira li</strong>: daje li najveći učinak uz najmanji trošak.</p>
+          <p class="view__key">Danas: „Koliko ćeš zarađivati s tom diplomom?&rdquo;</p>
+        </article>
+        <article class="card view reveal" style="--accent:#a8272f">
+          <p class="view__label">Jezične igre</p>
+          <p class="view__quote">„Svaka igra ima svoja pravila.”</p>
+          <p>Prema Wittgensteinu, znanost, religija, umjetnost i politika su različite
+          <strong>jezične igre</strong> s vlastitim pravilima. Nijedna nema pravo suditi svima.</p>
+          <p class="view__key">Danas: svaka zajednica ima svoj „jezik&rdquo; i svoje autoritete.</p>
+        </article>
+      </div>
+
+      <div class="callout callout--gold reveal" style="margin-top:clamp(1.5rem, 3vw, 2rem)">
+        <span class="callout__icon" aria-hidden="true">🤔</span>
+        <p>
+          <strong>Je li Lyotard to slavio ili žalio?</strong>
+          Oboje, pomalo. S jedne strane, kraj velikih priča znači kraj ideologija koje su opravdavale
+          totalitarizam: nitko više ne može tvrditi da govori u ime cijele povijesti. S druge strane,
+          ako znanje vrijedi samo ako je učinkovito, onda o njemu odlučuju oni koji imaju novac i moć.
+          Lyotard se zalagao za slobodan pristup bazama podataka i za priznavanje razlika (<em>paralogija</em>),
+          a ne za puki relativizam.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2c. IGRA -------------------------------------------------------------- -->
+  <section class="section section--tight section--alt">
+    <div class="wrap">
+      <div class="section-head reveal" style="margin-bottom:1.6rem">
+        <p class="kicker">Primijeni</p>
+        <h2>Velika ili mala priča?</h2>
+        <p class="lede">Za svaku izjavu odredi je li to metanaracija (moderna) ili mala priča (postmoderna).</p>
+      </div>
+
+      <div class="sort" id="sort"></div>
+      <p class="sort__tally" id="sortTally" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 3. PLEMENA ------------------------------------------------------------ -->
+  <section class="section" id="plemena">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Od ideologije do plemena</p>
+        <h2>Neotribalizam: vrijeme plemena</h2>
+        <p class="lede">
+          Ako nestanu velike priče, što onda povezuje ljude? Francuski sociolog
+          <strong>Michel Maffesoli</strong> u knjizi <em>Vrijeme plemena</em> (<em>Le Temps des tribus</em>, 1988.)
+          odgovara: <strong>plemena</strong>. Ne u smislu krvnog srodstva, nego malih, emotivnih zajednica
+          ljudi koji dijele ukus, stil, strast ili osjećaj.
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card why reveal" style="--accent:#1c5aa3">
+          <div class="why__head">
+            <span class="why__icon" aria-hidden="true">🏭</span>
+            <h3>Moderna: ideologija</h3>
+          </div>
+          <ul>
+            <li><b>Temelj:</b> zajednički interes i velika priča (klasa, nacija, napredak).</li>
+            <li><b>Organizacija:</b> partija, sindikat, crkva, s članskom iskaznicom, programom i hijerarhijom.</li>
+            <li><b>Pripadnost:</b> doživotna i isključiva; čovjek „jest&rdquo; radnik, socijalist, katolik.</li>
+            <li><b>Cilj:</b> promijeniti cijelo društvo u budućnosti.</li>
+            <li><b>Pokreće je:</b> razum, program, argument.</li>
+          </ul>
+        </div>
+        <div class="card why reveal" style="--accent:#a8272f">
+          <div class="why__head">
+            <span class="why__icon" aria-hidden="true">🔥</span>
+            <h3>Postmoderna: pleme</h3>
+          </div>
+          <ul>
+            <li><b>Temelj:</b> zajednički <em>osjećaj</em>, ukus i stil. Maffesoli to zove <em>estetika</em>: „osjećati zajedno&rdquo;.</li>
+            <li><b>Organizacija:</b> labava, bez iskaznica: grupa na Discordu, navijači, fandom, teretana.</li>
+            <li><b>Pripadnost:</b> privremena i višestruka; isti čovjek je istodobno gamer, navijač i vegan.</li>
+            <li><b>Cilj:</b> biti zajedno ovdje i sada, a ne spašavati svijet.</li>
+            <li><b>Pokreću ga:</b> emocije, simboli, rituali, slike.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cycle reveal" style="margin-top:clamp(1.5rem, 3vw, 2rem)">
+        <div class="card cycle__step">
+          <span class="cycle__n">1</span>
+          <h4>Bauman: tekuća modernost</h4>
+          <p>Poljsko-britanski sociolog Zygmunt Bauman (2000.) opisuje društvo u kojem se sve „topi&rdquo;:
+          poslovi, veze, identiteti. Ništa ne zadržava oblik dovoljno dugo da bi se na tome gradilo.</p>
+          <p class="cycle__ex">Bauman govori o <b>zajednicama iz garderobe</b>: okupe se za koncert ili utakmicu, ostave kapute, pa se nakon kraja raziđu.</p>
+        </div>
+        <div class="card cycle__step">
+          <span class="cycle__n">2</span>
+          <h4>Identitet kao kupnja</h4>
+          <p>U modernom društvu identitet se nasljeđivao. U postmodernom se <strong>gradi i kupuje</strong>:
+          odjećom, glazbom, prehranom, aplikacijama. Pitanje više nije „tko sam?&rdquo; nego „što biram?&rdquo;</p>
+          <p class="cycle__ex">Primjer: „estetike&rdquo; na mrežama (<em>cottagecore</em>, <em>old money</em>, <em>clean girl</em>) koje se mijenjaju svake sezone.</p>
+        </div>
+        <div class="card cycle__step">
+          <span class="cycle__n">3</span>
+          <h4>Politika kao pleme</h4>
+          <p>I politika postaje plemenska. Ljudi sve manje biraju stavove jedan po jedan, a sve više
+          prihvaćaju cijeli „paket&rdquo; stavova svoje skupine, kao dres. Druga strana nije protivnik,
+          nego neprijatelj.</p>
+          <p class="cycle__ex">Istraživači to zovu <b>afektivna polarizacija</b>: ne razlikujemo se samo u mišljenju, nego se međusobno ne podnosimo.</p>
+        </div>
+      </div>
+
+      <div class="callout callout--gold reveal" style="margin-top:clamp(1.5rem, 3vw, 2rem)">
+        <span class="callout__icon" aria-hidden="true">📱</span>
+        <p>
+          <strong>Algoritmi kao poglavice plemena.</strong>
+          Društvene mreže pokazuju nam ono što nam se sviđa i što nas ljuti, jer tako dulje ostajemo.
+          Eli Pariser (2011.) nazvao je to <em>mjehurićem filtera</em>: svako pleme živi u svojoj verziji vijesti,
+          s vlastitim junacima, neprijateljima i „činjenicama&rdquo;. Male priče ne vode u mirnu raznolikost
+          koju je zamišljao Lyotard, nego ponekad u <strong>komore jeke</strong> koje se međusobno više ne čuju.
+        </p>
+      </div>
+
+      <figure class="quote reveal">
+        <blockquote>„Ideologije su se okupljale oko onoga što ćemo biti. Plemena se okupljaju oko onoga što osjećamo sada.”</blockquote>
+        <figcaption>— Sažetak Maffesolijeve misli: prijelaz od „društvenog ugovora&rdquo; prema „društvenom osjećaju&rdquo;.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 4. SUPKULTURE --------------------------------------------------------- -->
+  <section class="section section--alt" id="supkulture">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Mladi i stil</p>
+        <h2>Od supkulture do neoplemena</h2>
+        <p class="lede">
+          <strong>Supkultura</strong> je skupina unutar šire kulture koja ima vlastite vrijednosti, norme,
+          stil i simbole, po kojima se razlikuje od većine, ali ne odbacuje cijelo društvo. Supkulture
+          mladih najbolje pokazuju kako se pripadanje promijenilo od moderne do postmoderne.
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        <article class="card view reveal" style="--accent:#1c5aa3">
+          <p class="view__label">Birminghamska škola, 1970-ih</p>
+          <p class="view__quote">„Otpor kroz stil.”</p>
+          <p>Sociolozi Centra za suvremene kulturne studije u Birminghamu (CCCS) proučavali su
+          <strong>punkere, modse, skinheade i rockere</strong>. Dick Hebdige (<em>Supkultura: značenje stila</em>, 1979.)
+          tvrdio je da su te supkulture simbolički <strong>otpor radničke mladeži</strong>: zihernadle,
+          poderane majice i irokezi bili su „uvreda&rdquo; urednom društvu.</p>
+          <p class="view__key">Ključno: supkultura je vezana uz <b>klasu</b>, stabilna je i ima jasnu granicu prema „mainstreamu&rdquo;.</p>
+        </article>
+        <article class="card view reveal" style="--accent:#a8272f">
+          <p class="view__label">Postsupkulture, od 1990-ih</p>
+          <p class="view__quote">„Danas sam ovo, sutra nešto drugo.”</p>
+          <p>Sociolog Andy Bennett (1999.) primijenio je Maffesolijev pojam na glazbene scene mladih:
+          umjesto čvrstih supkultura nastaju <strong>neoplemena</strong>. Rave, gaming, K-pop fandom, skejteri,
+          e-djevojke: ulazi se i izlazi slobodno, stilovi se miješaju, a granica s mainstreamom gotovo nestaje.</p>
+          <p class="view__key">Ključno: pripadnost se temelji na <b>ukusu i izboru</b>, a ne na klasi; višestruka je i prolazna.</p>
+        </article>
+      </div>
+
+      <div class="ctable-wrap reveal" style="margin-top:clamp(1.5rem, 3vw, 2rem)">
+        <table class="ctable">
+          <thead>
+            <tr><th>&nbsp;</th><th>Supkultura (moderna)</th><th>Neopleme (postmoderna)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th>Temelj</th><td>Klasa, generacija, zajednički položaj</td><td>Ukus, stil, emocija</td></tr>
+            <tr><th>Trajanje</th><td>Godinama, često dio identiteta za cijeli život</td><td>Privremeno, dok traje zanimanje</td></tr>
+            <tr><th>Broj</th><td>Jedna („ja sam punker&rdquo;)</td><td>Više njih istodobno</td></tr>
+            <tr><th>Odnos prema većini</th><td>Otpor, provokacija</td><td>Uglavnom bez otpora; slavljenje i zabava</td></tr>
+            <tr><th>Prostor</th><td>Ulica, kvart, klub, stadion</td><td>Internet i fizički prostor zajedno</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid--3" style="margin-top:clamp(1.5rem, 3vw, 2rem)">
+        <div class="card reveal">
+          <h3 style="margin-bottom:.4rem">🎸 Novi val</h3>
+          <p class="muted" style="margin:0">Krajem 1970-ih punk stiže i u Jugoslaviju: Pankrti u Ljubljani,
+          Paraf u Rijeci, zatim Prljavo kazalište, Azra i Haustor. Socijalistička vlast u početku je bila
+          zbunjena: protiv koga se ti mladi bune?</p>
+        </div>
+        <div class="card reveal">
+          <h3 style="margin-bottom:.4rem">⚽ Navijačke skupine</h3>
+          <p class="muted" style="margin:0">Torcida (1950.), koja se smatra najstarijom organiziranom navijačkom
+          skupinom u Europi, i Bad Blue Boysi (1986.) primjer su supkulture s vlastitim pjesmama, simbolima,
+          ritualima i snažnom lojalnošću, koja traje desetljećima.</p>
+        </div>
+        <div class="card reveal">
+          <h3 style="margin-bottom:.4rem">🛍️ Sudbina otpora</h3>
+          <p class="muted" style="margin:0">Hebdige je upozorio na <strong>inkorporaciju</strong>: tržište
+          preuzme stil pobune i proda ga. Zihernadle su završile na modnim pistama, a majice punk bendova
+          danas nose ljudi koji nikad nisu čuli njihove pjesme.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. STVARNOST ---------------------------------------------------------- -->
+  <section class="section dark-band" id="stvarnost">
+    <div class="wrap">
+      <div class="section-head reveal" style="max-width:62ch">
+        <p class="kicker">Gubitak vjerovanja u stvarnost</p>
+        <h2>Baudrillard: pustinja stvarnoga</h2>
+        <p class="lede">
+          U filmu <em>Matrix</em> (1999.) Neo skriva diskove u izdubljenoj knjizi. Na koricama piše
+          <em>Simulakrumi i simulacija</em>. Knjigu je 1981. napisao francuski sociolog
+          <strong>Jean Baudrillard</strong>, a njegova je teza još radikalnija od Lyotardove: nismo
+          izgubili samo vjeru u velike priče, nego i u <strong>samu stvarnost</strong>.
+        </p>
+      </div>
+
+      <article class="beast reveal" style="--accent:#8fb8e8">
+        <div class="beast__head">
+          <div class="beast__icon" aria-hidden="true">🪞</div>
+          <div>
+            <p class="beast__label">„Simulakrumi i simulacija”, 1981.</p>
+            <h3>Hiperrealnost</h3>
+          </div>
+        </div>
+        <p class="beast__quote">Simulakrum nikad nije ono što skriva istinu. Istina je ono što skriva da istine nema. Simulakrum je istinit.</p>
+        <ul>
+          <li><b>Simulakrum</b> je kopija koja više nema original: slika koja ne prikazuje ništa stvarno, a ipak se doživljava kao stvarna.</li>
+          <li><b>Simulacija</b> je proces u kojem znakovi, slike i modeli zamjenjuju stvarnost.</li>
+          <li><b>Hiperrealnost</b> je stanje u kojem više ne možemo razlikovati stvarno od prikazanog, jer nam je prikaz <em>stvarniji od stvarnosti</em>: savršeniji, uzbudljiviji, jasniji.</li>
+          <li><b>Karta prije teritorija:</b> u staroj priči carstvo napravi kartu veliku kao samo carstvo. Baudrillard kaže da je danas obrnuto: karta (model, slika) dolazi prva, a stvarnost se ravna po njoj.</li>
+        </ul>
+        <p class="beast__res"><b>Disneyland</b>, kaže Baudrillard, postoji da bismo vjerovali da je ostatak Amerike stvaran. Izmišljeni svijet zabave skriva da je i „stvarni&rdquo; svijet oko njega već simulacija: izlozi, reklame, televizija, imidž političara.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Četiri faze slike</p>
+        <h2>Kako slika „pojede&rdquo; stvarnost</h2>
+        <p class="lede">
+          Baudrillard opisuje četiri faze u odnosu slike i stvarnosti. Uz svaku je primjer iz
+          života koji ti je vjerojatno poznat.
+        </p>
+      </div>
+
+      <div class="cycle reveal">
+        <div class="card cycle__step">
+          <span class="cycle__n">1</span>
+          <h4>Odraz stvarnosti</h4>
+          <p>Slika vjerno prikazuje stvarnost. „Dobra&rdquo; slika.</p>
+          <p class="cycle__ex">Nefiltrirana fotografija s rođendana.</p>
+        </div>
+        <div class="card cycle__step">
+          <span class="cycle__n">2</span>
+          <h4>Iskrivljuje stvarnost</h4>
+          <p>Slika prikriva i uljepšava stvarnost. „Zla&rdquo; slika.</p>
+          <p class="cycle__ex">Fotografija s filtrom za lice i retuširanim tijelom.</p>
+        </div>
+        <div class="card cycle__step">
+          <span class="cycle__n">3</span>
+          <h4>Skriva da stvarnosti nema</h4>
+          <p>Slika se pretvara da prikazuje nešto stvarno, a iza nje ničega nema.</p>
+          <p class="cycle__ex">Influencer „na odmoru&rdquo; snimljen u studiju s pozadinom plaže.</p>
+        </div>
+        <div class="card cycle__step">
+          <span class="cycle__n">4</span>
+          <h4>Čisti simulakrum</h4>
+          <p>Slika više nema nikakve veze sa stvarnošću. Ona je sama sebi stvarnost.</p>
+          <p class="cycle__ex">Virtualna influencerica koju generira AI, s milijunima pratitelja, a nikad nije postojala.</p>
+        </div>
+      </div>
+
+      <div class="section-head reveal" style="margin-top:clamp(3rem, 6vw, 4.5rem)">
+        <p class="kicker">Danas</p>
+        <h2>Postistina: kad činjenice postanu stvar ukusa</h2>
+        <p class="lede">
+          Godine 2016. Oxfordski rječnici proglasili su riječ godine: <strong>post-truth</strong>,
+          postistina. Definirali su je kao okolnosti u kojima <em>objektivne činjenice manje utječu na
+          javno mnijenje nego pozivanje na emocije i osobna uvjerenja</em>. Ono što je Baudrillard
+          opisao kao filozofsku provokaciju, postalo je svakodnevica.
+        </p>
+      </div>
+
+      <div class="grid grid--3">
+        <article class="card view reveal" style="--accent:#a8272f">
+          <p class="view__label">Alternativne činjenice</p>
+          <p class="view__quote">„Mi imamo svoje činjenice.”</p>
+          <p>Kad svako pleme ima vlastite izvore, vlastite stručnjake i vlastite „činjenice&rdquo;, nema
+          zajedničkog tla na kojem bi se moglo raspravljati. Spor više nije <em>što učiniti</em>, nego
+          <em>što se uopće dogodilo</em>.</p>
+        </article>
+        <article class="card view reveal" style="--accent:#1c5aa3">
+          <p class="view__label">Deepfake i AI</p>
+          <p class="view__quote">„Video ne laže.” Laže.</p>
+          <p>Godine 2023. milijuni ljudi povjerovali su fotografiji pape Franje u bijeloj pernatoj jakni,
+          koju je generirala umjetna inteligencija. Danas se može lažirati glas, lice i video bilo koga.</p>
+        </article>
+        <article class="card view reveal" style="--accent:#15734f">
+          <p class="view__label">Dividenda lažljivca</p>
+          <p class="view__quote">„To je sigurno lažno.”</p>
+          <p>Kad sve može biti lažno, i ono <strong>stvarno</strong> se može proglasiti lažnim. Pravnici
+          Chesney i Citron (2019.) nazvali su to <em>dividendom lažljivca</em>: krivac koji je snimljen
+          jednostavno kaže da je snimka deepfake.</p>
+        </article>
+      </div>
+
+      <div class="callout callout--gold reveal" style="margin-top:clamp(1.5rem, 3vw, 2rem)">
+        <span class="callout__icon" aria-hidden="true">🔗</span>
+        <p>
+          <strong>Veza s lekcijom 4.</strong>
+          Sjeti se Furedijeve kulture straha i Beckova društva rizika: u svijetu u kojem ne znamo čemu
+          vjerovati, strah raste. Kad ne vjerujemo ni znanosti, ni medijima, ni vlastitim očima, ostaje
+          nam samo vlastito pleme i osjećaj. To je možda najveći izazov postmodernog društva.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. KRITIKA ------------------------------------------------------------ -->
+  <section class="section section--alt" id="kritika">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Rasprava</p>
+        <h2>Živimo li stvarno u postmoderni?</h2>
+        <p class="lede">
+          Nisu se svi sociolozi složili s Lyotardom i Baudrillardom. Teorija postmoderne
+          ima vrlo ozbiljne kritičare.
+        </p>
+      </div>
+
+      <div class="grid grid--2">
+        <div class="card why reveal" style="--accent:#15734f">
+          <div class="why__head">
+            <span class="why__icon" aria-hidden="true">✅</span>
+            <h3>Što teorija dobro objašnjava</h3>
+          </div>
+          <ul>
+            <li><b>Slabljenje velikih organizacija:</b> partije, sindikati i crkve gube članove, a sve manje ljudi vjeruje institucijama.</li>
+            <li><b>Identitet kao izbor:</b> mladi stvarno grade identitet kroz stil, potrošnju i internetske zajednice.</li>
+            <li><b>Medijska stvarnost:</b> filteri, deepfake i postistina pokazuju da je Baudrillard nešto bitno predvidio.</li>
+          </ul>
+        </div>
+        <div class="card why reveal" style="--accent:#8c949e">
+          <div class="why__head">
+            <span class="why__icon" aria-hidden="true">⚖️</span>
+            <h3>Prigovori</h3>
+          </div>
+          <ul>
+            <li><b>Samoproturječje:</b> tvrdnja „sve velike priče su mrtve&rdquo; i sama je velika priča o povijesti.</li>
+            <li><b>Habermas:</b> moderna je <em>nedovršen projekt</em> (1980.); razum i demokraciju treba popraviti, a ne odbaciti.</li>
+            <li><b>Giddens i Beck:</b> ne živimo u postmoderni, nego u <em>kasnoj</em> ili <em>refleksivnoj</em> moderni koja propituje samu sebe (sjeti se lekcije 4).</li>
+            <li><b>Klasa nije nestala:</b> nejednakost je i dalje ogromna; tko ima novca, ima i više „izbora&rdquo; identiteta.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout callout--gold reveal" style="margin-top:clamp(1.5rem, 3vw, 2rem)">
+        <span class="callout__icon" aria-hidden="true">🧪</span>
+        <p>
+          <strong>Afera Sokal (1996.).</strong>
+          Fizičar Alan Sokal poslao je časopisu <em>Social Text</em> namjerno besmislen članak pun
+          postmodernističkog žargona, u kojem je tvrdio da je i kvantna gravitacija samo društveni konstrukt.
+          Članak je objavljen. Sokal je zatim otkrio podvalu, kako bi pokazao da se u dijelu akademske zajednice
+          ozbiljnost zamijenila modnim riječima. Pouka za tebe: i kritika „velikih istina&rdquo; mora poštovati
+          činjenice i argumente.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. POJMOVNIK ----------------------------------------------------------- -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Za ponavljanje</p>
+        <h2>Ključni pojmovi</h2>
+      </div>
+
+      <div class="glossary reveal">
+        <div class="glossary__row">
+          <div class="glossary__term">Moderna</div>
+          <div class="glossary__def">Razdoblje od prosvjetiteljstva i industrijske revolucije: vjera u razum, znanost i napredak, nacionalne države, klase.</div>
+        </div>
+        <div class="glossary__row">
+          <div class="glossary__term">Postmodernost</div>
+          <div class="glossary__def">Stanje razvijenih društava od kraja 20. st.: informacije, potrošnja, fragmentirani identiteti, nepovjerenje prema velikim pričama.</div>
+        </div>
+        <div class="glossary__row">
+          <div class="glossary__term">Metanaracija</div>
+          <div class="glossary__def">Lyotard: velika, sveobuhvatna priča koja daje smisao povijesti i opravdava znanje i institucije (npr. napredak, emancipacija, marksizam).</div>
+        </div>
+        <div class="glossary__row">
+          <div class="glossary__term">Mala priča</div>
+          <div class="glossary__def">Lyotard: lokalno, privremeno objašnjenje vezano uz pojedinu skupinu, bez pretenzije na univerzalnu istinu.</div>
+        </div>
+        <div class="glossary__row">
+          <div class="glossary__term">Performativnost</div>
+          <div class="glossary__def">Lyotard: kriterij po kojem se znanje vrednuje prema učinkovitosti, a ne prema istinitosti ili pravednosti.</div>
+        </div>
+        <div class="glossary__row">
+          <div class="glossary__term">Neotribalizam</div>
+          <div class="glossary__def">Maffesoli: okupljanje ljudi u male, emotivne, privremene zajednice („plemena&rdquo;) na temelju ukusa i osjećaja, a ne klase ili ideologije.</div>
+        </div>
+        <div class="glossary__row">
+          <div class="glossary__term">Tekuća modernost</div>
+          <div class="glossary__def">Bauman: društvo u kojem su poslovi, veze i identiteti nestabilni i stalno se mijenjaju.</div>
+        </div>
+        <div class="glossary__row">
+          <div class="glossary__term">Supkultura</div>
+          <div class="glossary__def">Skupina unutar šire kulture s vlastitim vrijednostima, normama i stilom (CCCS, Hebdige: otpor kroz stil).</div>
+        </div>
+        <div class="glossary__row">
+          <div class="glossary__term">Simulakrum</div>
+          <div class="glossary__def">Baudrillard: kopija bez originala, slika koja ne prikazuje ništa stvarno, a doživljava se kao stvarna.</div>
+        </div>
+        <div class="glossary__row">
+          <div class="glossary__term">Hiperrealnost</div>
+          <div class="glossary__def">Baudrillard: stanje u kojem se stvarno i prikazano više ne mogu razlikovati.</div>
+        </div>
+        <div class="glossary__row">
+          <div class="glossary__term">Postistina</div>
+          <div class="glossary__def">Okolnosti u kojima emocije i uvjerenja više utječu na javno mnijenje od objektivnih činjenica.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. PROVJERA ----------------------------------------------------------- -->
+  <section class="section section--alt" id="provjera">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">Provjeri se</p>
+        <h2>Osam pitanja prije kraja</h2>
+        <p class="lede">Bez ocjene i bez pritiska. Pitanja su u stilu državne mature.</p>
+      </div>
+
+      <div class="check" id="check"></div>
+
+      <div class="card check__score reveal is-in" id="score" style="margin-top:1.25rem" hidden>
+        <div>
+          <h3 style="margin-bottom:.2rem">Riješeno</h3>
+          <p class="muted small" style="margin:0" id="scoreText">—</p>
+        </div>
+        <button class="btn btn--ghost btn--sm" type="button" id="resetCheck">Riješi ponovno</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="card card--pad-lg next-up reveal">
+        <div>
+          <p class="kicker kicker--plain" style="margin-bottom:.4rem">Sljedeći korak</p>
+          <h3 style="margin-bottom:.3rem">Provjeri znanje na pravim zadatcima</h3>
+          <p class="muted small" style="margin:0">Preko 1000 pitanja s državne mature — ili se vrati na <a href="sociologija6novac.html">lekciju 6: sociologija novca</a>.</p>
+        </div>
+        <a class="btn btn--primary" href="maturakviz.html">
+          Otvori maturu <span class="btn__arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p style="margin:0">Interaktivni vodič za sociologiju &copy; 2026</p>
+    <p style="margin:0">
+      <a href="index.html">Početna</a> ·
+      <a href="sociologija1perspektive.html">Lekcija 1</a> ·
+      <a href="sociologija2istrazivanje.html">Lekcija 2</a> ·
+      <a href="sociologija3elite.html">Lekcija 3</a> ·
+      <a href="sociologija4rizik.html">Lekcija 4</a> ·
+      <a href="sociologija5devijantnost.html">Lekcija 5</a> ·
+      <a href="sociologija6novac.html">Lekcija 6</a> ·
+      <a href="maturakviz.html">Matura</a>
+    </p>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  /* --- Velika ili mala priča? ------------------------------------------- */
+  var cases = [
+    {
+      t: '„Znanost i tehnika vode čovječanstvo prema sve većem blagostanju za sve.”',
+      a: 'vel',
+      why: 'Metanaracija napretka: jedna priča koja objašnjava cijelu povijest i obećava bolju budućnost svima.'
+    },
+    {
+      t: '„Mi u našem klubu planinarimo jer nas to veseli i povezuje. Ne mora se to svima sviđati.”',
+      a: 'mal',
+      why: 'Mala priča: vrijedi za jednu skupinu, ne tvrdi da je univerzalna istina i ne objašnjava cijelu povijest.'
+    },
+    {
+      t: '„Povijest je povijest borbe klasa, a završit će besklasnim društvom.”',
+      a: 'vel',
+      why: 'Marksistička metanaracija o oslobođenju radnika, jedan od Lyotardovih glavnih primjera.'
+    },
+    {
+      t: '„Na mom serveru igramo po svojim pravilima. Na drugim serverima neka igraju kako žele.”',
+      a: 'mal',
+      why: 'Lyotardova jezična igra: svaka zajednica ima svoja pravila i nitko ne sudi svima.'
+    },
+    {
+      t: '„Obrazovanje će osloboditi sve ljude neznanja i učiniti ih slobodnim građanima.”',
+      a: 'vel',
+      why: 'Prosvjetiteljska priča o emancipaciji razumom, temelj moderne škole i demokracije.'
+    },
+    {
+      t: '„Ne vjerujem ni u jednu ideologiju. Vjerujem svojoj ekipi i onome što osjećamo zajedno.”',
+      a: 'mal',
+      why: 'Tipično postmoderno: nepovjerenje prema velikim pričama i pripadnost plemenu utemeljena na osjećaju (Maffesoli).'
+    }
+  ];
+
+  var sortHost = document.getElementById('sort');
+  var tally = document.getElementById('sortTally');
+  var sortDone = 0, sortRight = 0;
+  var CHOICES = [
+    { key: 'vel', label: 'Velika priča (metanaracija)' },
+    { key: 'mal', label: 'Mala priča' }
+  ];
+
+  cases.forEach(function (c) {
+    var item = document.createElement('div');
+    item.className = 'card card--flat sort__item';
+
+    var text = document.createElement('p');
+    text.className = 'sort__text';
+    text.textContent = c.t;
+
+    var btns = document.createElement('div');
+    btns.className = 'sort__btns';
+
+    var why = document.createElement('p');
+    why.className = 'sort__why';
+    why.hidden = true;
+    why.textContent = c.why;
+
+    CHOICES.forEach(function (ch) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'sort__btn';
+      b.textContent = ch.label;
+      b.addEventListener('click', function () {
+        Array.prototype.forEach.call(btns.children, function (x, xi) {
+          x.disabled = true;
+          if (CHOICES[xi].key === c.a) x.classList.add('is-right');
+        });
+        if (ch.key !== c.a) b.classList.add('is-wrong'); else sortRight++;
+        sortDone++;
+        why.hidden = false;
+        tally.textContent = 'Točno ' + sortRight + ' od ' + sortDone +
+          (sortDone === cases.length ? ' — svi primjeri riješeni.' : ' (ukupno ' + cases.length + ').');
+      });
+      btns.appendChild(b);
+    });
+
+    item.appendChild(text);
+    item.appendChild(btns);
+    item.appendChild(why);
+    sortHost.appendChild(item);
+  });
+
+  /* --- Provjera znanja --------------------------------------------------- */
+  var questions = [
+    {
+      q: 'Kako Lyotard u djelu „Postmoderno stanje” (1979.) definira postmoderno?',
+      o: [
+        'Kao razdoblje nakon industrijske revolucije',
+        'Kao nepovjerenje prema metanaracijama',
+        'Kao povratak religiji',
+        'Kao vladavinu znanosti'
+      ],
+      a: 1,
+      why: '„Pojednostavljujući do krajnosti, postmodernim nazivam nepovjerenje prema metanaracijama.”'
+    },
+    {
+      q: 'Što je metanaracija?',
+      o: [
+        'Kratka priča iz svakodnevnog života',
+        'Sveobuhvatna priča koja objašnjava povijest i opravdava znanje i institucije',
+        'Lažna vijest na društvenim mrežama',
+        'Metoda kvalitativnog istraživanja'
+      ],
+      a: 1,
+      why: 'Primjeri su priča o napretku, o emancipaciji razumom i o oslobođenju radnika (marksizam).'
+    },
+    {
+      q: 'Što prema Lyotardu postaje glavni kriterij vrijednosti znanja u postmodernom društvu?',
+      o: ['Istinitost', 'Pravednost', 'Performativnost, tj. učinkovitost', 'Tradicija'],
+      a: 2,
+      why: 'Znanje se vrednuje po tome funkcionira li i daje li najveći učinak uz najmanji trošak; postaje roba.'
+    },
+    {
+      q: 'Koji je sociolog autor pojma „vrijeme plemena” (neotribalizam)?',
+      o: ['Zygmunt Bauman', 'Michel Maffesoli', 'Dick Hebdige', 'Anthony Giddens'],
+      a: 1,
+      why: 'Maffesoli, „Le Temps des tribus” (1988.): male, emotivne i privremene zajednice zamjenjuju velike ideologije.'
+    },
+    {
+      q: 'Po čemu se postmoderna „plemena” razlikuju od modernih ideoloških organizacija?',
+      o: [
+        'Imaju strožu hijerarhiju i članske iskaznice',
+        'Temelje se na zajedničkom osjećaju i ukusu, privremena su i višestruka',
+        'Temelje se isključivo na klasnoj pripadnosti',
+        'Uvijek teže revolucionarnoj promjeni društva'
+      ],
+      a: 1,
+      why: 'Ideologija gradi na programu i budućnosti; pleme na emociji, stilu i zajedništvu ovdje i sada.'
+    },
+    {
+      q: 'Kako je Birminghamska škola (CCCS, Hebdige) tumačila supkulture mladih poput punka?',
+      o: [
+        'Kao bolest društva koju treba liječiti',
+        'Kao simbolički otpor radničke mladeži izražen kroz stil',
+        'Kao proizvod glazbene industrije bez ikakvog značenja',
+        'Kao religijske pokrete'
+      ],
+      a: 1,
+      why: 'Hebdige, „Supkultura: značenje stila” (1979.): stil kao „otpor”, pri čemu ga tržište kasnije preuzima (inkorporacija).'
+    },
+    {
+      q: 'Što je prema Baudrillardu hiperrealnost?',
+      o: [
+        'Pretjerano realistično slikarstvo',
+        'Stanje u kojem se stvarno i prikazano više ne mogu razlikovati',
+        'Virtualna stvarnost u videoigrama',
+        'Znanstvena metoda mjerenja'
+      ],
+      a: 1,
+      why: 'Simulakrumi (kopije bez originala) postaju „stvarniji od stvarnosti”; Baudrillardov primjer je Disneyland.'
+    },
+    {
+      q: 'Koji sociolog tvrdi da ne živimo u postmoderni, nego u kasnoj ili refleksivnoj moderni?',
+      o: ['Jean Baudrillard', 'Jean-François Lyotard', 'Anthony Giddens', 'Michel Maffesoli'],
+      a: 2,
+      why: 'Giddens (i Beck) smatraju da se moderna nije završila, nego je postala refleksivna: propituje samu sebe.'
+    }
+  ];
+
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var host = document.getElementById('check');
+  var scoreBox = document.getElementById('score');
+  var scoreText = document.getElementById('scoreText');
+  var answered = 0;
+  var correct = 0;
+
+  function refreshScore() {
+    scoreBox.hidden = answered === 0;
+    scoreText.textContent = 'Točno ' + correct + ' od ' + answered + ' odgovorenih (ukupno pitanja: ' + questions.length + ').';
+  }
+
+  function build() {
+    host.innerHTML = '';
+    answered = 0;
+    correct = 0;
+    scoreBox.hidden = true;
+
+    questions.forEach(function (item, qi) {
+      var card = document.createElement('div');
+      card.className = 'card check__q';
+
+      var prompt = document.createElement('p');
+      prompt.textContent = (qi + 1) + '. ' + item.q;
+      card.appendChild(prompt);
+
+      var opts = document.createElement('div');
+      opts.className = 'check__opts';
+
+      var why = document.createElement('div');
+      why.className = 'callout check__why';
+      why.hidden = true;
+      why.innerHTML = '<span class="callout__icon" aria-hidden="true">💡</span><p></p>';
+      why.querySelector('p').textContent = item.why;
+
+      item.o.forEach(function (text, oi) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'check__opt';
+        btn.innerHTML = '<span class="k"></span><span class="t"></span>';
+        btn.querySelector('.k').textContent = LETTERS[oi] + '.';
+        btn.querySelector('.t').textContent = text;
+
+        btn.addEventListener('click', function () {
+          var all = opts.querySelectorAll('.check__opt');
+          Array.prototype.forEach.call(all, function (b, bi) {
+            b.disabled = true;
+            if (bi === item.a) b.classList.add('is-right');
+          });
+          if (oi !== item.a) btn.classList.add('is-wrong'); else correct++;
+          answered++;
+          why.hidden = false;
+          refreshScore();
+        });
+
+        opts.appendChild(btn);
+      });
+
+      card.appendChild(opts);
+      card.appendChild(why);
+      host.appendChild(card);
+    });
+  }
+
+  build();
+  document.getElementById('resetCheck').addEventListener('click', function () {
+    build();
+    host.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+</script>
+
+</body>
+</html>
